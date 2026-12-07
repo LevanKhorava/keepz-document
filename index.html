@@ -81,7 +81,7 @@ code{font-family:var(--mono)}
 
 /* Inline code chip */
 .ic{font:500 12.5px/1.4 var(--mono);background:var(--bg-inset);border:1px solid var(--border);
-  border-radius:6px;padding:1.5px 6px;color:var(--fg);white-space:nowrap}
+  border-radius:6px;padding:1.5px 6px;color:var(--fg);overflow-wrap:anywhere}
 
 /* ============ TOP BAR ============ */
 .top{position:fixed;inset:0 0 auto 0;height:var(--top-h);z-index:60;
@@ -130,10 +130,11 @@ code{font-family:var(--mono)}
 
 /* ============ SHELL ============ */
 .shell{display:flex;width:100%;padding-top:var(--top-h)}
+.art [id]{scroll-margin-top:calc(var(--top-h) + 16px)}
 
 /* ============ SIDEBAR ============ */
 .side{width:var(--side-w);flex-shrink:0;position:sticky;top:var(--top-h);
-  height:calc(100vh - var(--top-h));overflow-y:auto;overscroll-behavior:contain;
+  height:calc(100vh - var(--top-h));overflow-y:auto;
   padding:22px 12px 40px 20px;border-right:1px solid var(--border);scrollbar-width:thin}
 .side::-webkit-scrollbar{width:8px}
 .side::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}
@@ -157,8 +158,9 @@ code{font-family:var(--mono)}
 .main{flex:1;min-width:0;display:flex;align-items:flex-start;gap:48px;padding:0 40px 0 44px}
 .art{flex:1;min-width:0;max-width:var(--art-max);padding:36px 0 96px}
 .rail{width:var(--rail-w);flex-shrink:0;position:sticky;top:calc(var(--top-h) + 24px);
-  max-height:calc(100vh - var(--top-h) - 44px);overflow-y:auto;overscroll-behavior:contain;
+  max-height:calc(100vh - var(--top-h) - 44px);overflow-y:auto;
   padding:36px 0 24px;margin-top:0;scrollbar-width:thin;display:flex;flex-direction:column;gap:18px}
+.rail > *{flex-shrink:0}
 .rail::-webkit-scrollbar{width:8px}
 .rail::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}
 .shell.no-rail .rail{display:none}
@@ -228,7 +230,7 @@ code{font-family:var(--mono)}
   border:1px solid;font:400 13.5px/1.6 var(--font)}
 .callout svg{width:16px;height:16px;flex-shrink:0;margin-top:2px}
 .callout .ct{min-width:0}
-.callout .ct b{display:block;font-weight:650;margin-bottom:3px;color:var(--fg)}
+.callout .ct > b{display:block;font-weight:650;margin-bottom:3px;color:var(--fg)}
 .callout p{margin:0;color:var(--fg-muted)}
 .callout.info{background:var(--brand-soft);border-color:var(--brand-soft-2);color:var(--brand)}
 .callout.warn{background:var(--yellow-soft);border-color:rgba(255,204,0,.35);color:var(--yellow-ink)}
@@ -237,7 +239,8 @@ code{font-family:var(--mono)}
 .callout a{font-weight:600}
 
 /* ============ TABLES (compact reference) ============ */
-.tbl{width:100%;border-collapse:collapse;margin:10px 0 20px;font:400 13px/1.55 var(--font)}
+.tblw{overflow-x:auto;margin:10px 0 20px}
+.tbl{width:100%;border-collapse:collapse;margin:0;font:400 13px/1.55 var(--font)}
 .tbl th{font:700 11px/1.4 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--fg-subtle);
   text-align:left;padding:8px 12px;border-bottom:1px solid var(--border-strong)}
 .tbl td{padding:9.5px 12px;border-bottom:1px solid var(--border);color:var(--fg-muted);vertical-align:top}
@@ -270,10 +273,12 @@ code{font-family:var(--mono)}
 .code .chead .cpy{margin-left:auto;color:#8F88C9}
 .code .chead .cpy:hover{color:#FFF;background:rgba(143,136,255,.18)}
 .code .chead .cpy.ok{color:#A8DA5E}
-.code pre{margin:0;padding:15px 16px;overflow-x:auto;font:400 12.5px/1.75 var(--mono);
-  color:var(--code-fg);tab-size:2;scrollbar-width:thin}
-.code pre::-webkit-scrollbar{height:8px}
+.code pre{margin:0;padding:15px 16px;overflow-x:auto;overflow-y:auto;max-height:min(560px,64vh);
+  font:400 12.5px/1.75 var(--mono);
+  color:var(--code-fg);tab-size:2}
+.code pre::-webkit-scrollbar{height:8px;width:8px}
 .code pre::-webkit-scrollbar-thumb{background:#2C2454;border-radius:8px}
+.code pre::-webkit-scrollbar-corner{background:transparent}
 .code .k{color:var(--code-key)}
 .code .s{color:var(--code-str)}
 .code .n{color:var(--code-num)}
@@ -468,6 +473,10 @@ code{font-family:var(--mono)}
 .mx.h{color:var(--yellow-ink);background:var(--yellow-soft)}
 .mx.x{color:var(--fg-subtle)}
 
+/* TEMP: "Request API keys" buttons hidden until the lead form is wired to a backend.
+   Remove the rule below to bring them back. */
+.getkeys{display:none !important}
+
 /* ============ LEAD MODAL — Request API keys ============ */
 .lead-scrim{position:fixed;inset:0;z-index:120;background:rgba(23,7,56,.55);
   -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
@@ -510,8 +519,8 @@ code{font-family:var(--mono)}
   .main{flex-direction:column;gap:0;padding:0 28px}
   .hwrap{padding:0 28px}
   .rail{position:static;width:100%;max-width:var(--art-max);max-height:none;overflow:visible;
-    padding:0 0 64px;margin-top:-46px}
-  .art{padding-bottom:44px}
+    padding:0 0 64px;margin-top:0}
+  .art{width:100%;padding-bottom:44px}
   .top nav{display:none}
 }
 @media (max-width:900px){
@@ -522,10 +531,11 @@ code{font-family:var(--mono)}
   .sscrim{display:block;position:fixed;inset:var(--top-h) 0 0 0;z-index:65;background:rgba(13,9,32,.42);
     opacity:0;pointer-events:none;transition:opacity var(--base) var(--ease)}
   .sscrim.show{opacity:1;pointer-events:auto}
+  :root{--top-h:106px}
+  .top{flex-wrap:wrap;align-content:center;gap:10px 12px;padding:0 16px}
   .menubtn{display:grid}
-  .searchbtn{min-width:0}
-  .searchbtn .stext,.searchbtn .kbd{display:none}
-  .searchbtn{width:36px;justify-content:center;padding:0}
+  .searchbtn{order:10;flex:1 0 100%;min-width:0}
+  .searchbtn .kbd{display:none}
   .top .getkeys{display:none}
   .hero .grid,.ai-band .grid,.crypto-tease{grid-template-columns:1fr;gap:30px}
   .cards3,.steps{grid-template-columns:1fr}
@@ -569,7 +579,7 @@ code{font-family:var(--mono)}
     <button class="tnav" data-go="home">Home</button>
     <button class="tnav" data-go="ec-create">eCommerce</button>
     <button class="tnav" data-go="ds-auth">Settlements</button>
-    <button class="tnav" data-go="sub-history">Subscriptions</button>
+    <button class="tnav" data-go="sub-overview">Subscriptions</button>
   </nav>
   <div class="grow"></div>
   <button class="searchbtn" id="searchBtn" aria-label="Search documentation">
@@ -790,10 +800,10 @@ function prow(p){
 function params(list){ return '<div class="params">'+list.map(prow).join('')+'</div>'; }
 
 function tbl(cols, rows, cls){
-  return '<table class="tbl'+(cls?' '+cls:'')+'"><thead><tr>'
+  return '<div class="tblw"><table class="tbl'+(cls?' '+cls:'')+'"><thead><tr>'
     + cols.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr></thead><tbody>'
     + rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')
-    + '</tbody></table>';
+    + '</tbody></table></div>';
 }
 function anchors(list){
   return '<div class="anchors">'+list.map(function(a){
@@ -827,9 +837,15 @@ var NAV = [
     {id:'ds-errors',  t:'Errors'}
   ]},
   {label:'Subscriptions', items:[
-    {id:'sub-history', t:'Get subscription history', m:'post'},
-    {id:'sub-revoke',  t:'Revoke subscription',      m:'post'},
-    {id:'sub-callback',t:'Subscription callback',    m:'hook'}
+    {id:'sub-overview', t:'Overview'},
+    {id:'sub-create',   t:'Create subscription',      m:'post'},
+    {id:'sub-list',     t:'List subscriptions',       m:'post'},
+    {id:'sub-history',  t:'Get subscription history', m:'post'},
+    {id:'sub-revoke',   t:'Revoke subscription',      m:'post'},
+    {id:'sub-retry',    t:'Retry failed charge',      m:'post'},
+    {id:'sub-callback', t:'Subscription callbacks',   m:'hook'},
+    {id:'sub-lifecycle',t:'Statuses & lifecycle'},
+    {id:'sub-errors',   t:'Errors'}
   ]}
 ];
 var FLAT = [];
@@ -941,11 +957,11 @@ Host: gateway.keepz.me/ecommerce-service
           <p>Push funds straight to IBANs or Keepz receivers — OAuth 2.0, idempotent transactions and a real-time balance.</p>
           <div class="meta"><span>4 endpoints · OAuth 2.0</span><span class="go">Get a token ${I.arrow}</span></div>
         </a>
-        <a class="pcard" href="#sub-history" data-go="sub-history">
+        <a class="pcard" href="#sub-overview" data-go="sub-overview">
           <div class="pico y">${I.repeat}</div>
           <h3>Subscriptions</h3>
-          <p>Recurring charges on saved cards — inspect every payment attempt, revoke plans and receive cycle callbacks.</p>
-          <div class="meta"><span>2 endpoints · callbacks</span><span class="go">View history ${I.arrow}</span></div>
+          <p>Recurring charges on saved cards — charge now or from a start date, list and revoke plans, retry failed charges and receive event callbacks.</p>
+          <div class="meta"><span>6 endpoints · event callbacks</span><span class="go">Read the overview ${I.arrow}</span></div>
         </a>
       </div>
     </div>
@@ -1043,7 +1059,7 @@ Host: gateway.keepz.me/ecommerce-service
    eCommerce — Create an order
    ================================================================ */
 var EC_CREATE_PARAMS = [
-  {n:'amount', t:'number', r:1, d:'Amount of requested funds.', v:['&gt; 0']},
+  {n:'amount', t:'number', r:1, d:'Amount of requested funds.', v:['> 0']},
   {n:'receiverId', t:'string · UUID v4', r:1, d:'Identifier of the money recipient in the Keepz system. Provided to the integrator by a Keepz representative.'},
   {n:'receiverType', t:'string', r:1, d:'Type of the money recipient in the Keepz system.', v:['BRANCH']},
   {n:'integratorId', t:'string · UUID v4', r:1, d:'Unique ID of the integrator in the Keepz system. Provided by a Keepz representative.'},
@@ -1067,7 +1083,6 @@ var EC_CREATE_PARAMS = [
   {n:'commissionType', t:'string', r:0, d:'Specifies who pays the commission for the transaction.', v:['SENDER','RECEIVER','BOTH']},
   {n:'saveCard', t:'boolean', r:0, perm:1, d:'Whether to securely tokenize the payer&rsquo;s card after a successful payment. The token arrives in the <span class="ic">cardInfo</span> object of the payment callback and can charge the card later without re-entering details.', v:['true','false'], note:'Can only be used if <span class="ic">directLinkProvider</span> is provided.'},
   {n:'cardToken', t:'string · UUID v4', r:0, perm:1, d:'Tokenized card identifier for saved payments — returned in <span class="ic">cardInfo</span> when <span class="ic">saveCard: true</span> was passed. Provide it to charge the saved card.'},
-  {n:'subscriptionPlan', t:'object', r:0, perm:1, d:'Details for creating a recurring payment schedule when saving a card. The system then charges the saved card automatically on the defined schedule.', note:'<span class="ic">saveCard</span> must be <span class="ic">true</span> and <span class="ic">amount</span> must be <span class="ic">0</span>. Object fields below.'},
   {n:'splitDetails', t:'array of objects', r:0, d:'Defines how the order amount is split between multiple recipients. Object fields below.'},
   {n:'orderProperties', t:'object', r:0, d:'Additional contextual fields required for specific order payment types — <span class="ic">DEFAULT</span>, <span class="ic">TREASURY</span>, <span class="ic">TRAFFIC_FINE</span>. Structure below.'}
 ];
@@ -1123,22 +1138,6 @@ var EC_EXAMPLES = [
   "integratorId": "ce3a3476-a542-4e5d-a957-72fcd0e35d2c",
   "integratorOrderId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
   "cardToken": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-}`],
-  ['Subscription plan', `{
-  "amount": 0,
-  "receiverId": "90434fa9-46df-4c44-a4d1-da742ac815da",
-  "receiverType": "BRANCH",
-  "integratorId": "ce3a3476-a542-4e5d-a957-72fcd0e35d2c",
-  "integratorOrderId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "saveCard": true,
-  "directLinkProvider": "CREDO",
-  "subscriptionPlan": {
-    "interval": "MONTHLY",
-    "intervalCount": 1,
-    "amount": 10,
-    "startDate": "2026-09-01T00:00:00",
-    "callbackUrl": "https://merchant.example/keepz/subscription"  // → Subscription callback
-  }
 }`],
   ['Split order', `{
   "amount": 100,
@@ -1209,20 +1208,15 @@ PAGES['ec-create'] = {
       + h2('a-params','Payload parameters')
       + `<p>The following parameters form the actual order payload. They are encrypted into <span class="ic">encryptedData</span> and passed inside the envelope shown on the right.</p>`
       + params(EC_CREATE_PARAMS)
+      + callout('info', I.repeat, 'Recurring payments',
+          'To open a subscription, create the order through <span class="ic">POST /api/integrator/order/v2</span> with a <span class="ic">subscriptionPlan</span> object. See <a href="#sub-create" data-go="sub-create">Create subscription</a>.')
       + h2('a-types','Complex types')
-      + `<h3>subscriptionPlan <span class="ptype">object</span></h3>`
-      + params([
-          {n:'interval', t:'string', r:1, d:'The unit of time between payments.', v:['MONTHLY','WEEKLY']},
-          {n:'intervalCount', t:'number', r:1, d:'Number of intervals between payments.', note:'<span class="ic">MONTHLY</span> + <span class="ic">2</span> → one payment every 2 months; <span class="ic">WEEKLY</span> + <span class="ic">1</span> → one payment every week.'},
-          {n:'amount', t:'number', r:1, d:'Price per interval.', v:['&gt; 0']},
-          {n:'startDate', t:'string', r:0, d:'First payment date — today or a future date.', note:'If not provided, the first payment is processed immediately.'}
-        ])
       + `<h3>splitDetails <span class="ptype">array of objects</span></h3>
          <p>Each object in the array represents one recipient of the split.</p>`
       + params([
           {n:'receiverType', t:'string', r:1, d:'Type of recipient in the Keepz system. <b>BRANCH</b> — a registered branch; <b>USER</b> — a registered user; <b>IBAN</b> — an external IBAN account not registered in Keepz.', v:['BRANCH','USER','IBAN']},
           {n:'receiverIdentifier', t:'string', r:1, d:'Unique identifier of the recipient.', note:'For <span class="ic">BRANCH</span> and <span class="ic">USER</span>, a UUID provided by Keepz; for <span class="ic">IBAN</span>, the IBAN number itself.'},
-          {n:'amount', t:'number', r:1, d:'Amount to send to this recipient.', v:['&gt; 0']}
+          {n:'amount', t:'number', r:1, d:'Amount to send to this recipient.', v:['> 0']}
         ])
       + `<h3>orderProperties <span class="ptype">key → value map</span></h3>
          <p>An optional key–value map for extra order-specific information based on the configured order type — <span class="ic">DEFAULT</span>, <span class="ic">TREASURY</span> or <span class="ic">TRAFFIC_FINE</span>. Each <b>key</b> is an enumerated constant; each <b>value</b> is an object describing the field content and whether the payer can edit it:</p>`
@@ -1514,7 +1508,7 @@ PAGES['ec-refund'] = {
       + params([
           {n:'integratorId', t:'string · UUID v4', r:1, d:'Unique ID of the integrator in the Keepz system. Provided by a Keepz representative.'},
           {n:'integratorOrderId', t:'string · UUID v4', r:1, d:'Unique identifier of the order in the integrator&rsquo;s system.'},
-          {n:'amount', t:'number · decimal', r:1, d:'Refund amount to be returned to the payer.', v:['&gt; 0'], note:'Must be ≤ the original transaction amount.'},
+          {n:'amount', t:'number · decimal', r:1, d:'Refund amount to be returned to the payer.', v:['> 0'], note:'Must be ≤ the original transaction amount.'},
           {n:'refundInitiator', t:'string', r:0, d:'Specifies who is initiating the refund.', v:['INTEGRATOR','OPERATOR']},
           {n:'refundDetails', t:'array of objects', r:0, d:'Optional detailed breakdown of the refund — one object per recipient. Useful for splitting a refund among multiple beneficiaries when the original payment was split.'}
         ])
@@ -1522,7 +1516,7 @@ PAGES['ec-refund'] = {
       + params([
           {n:'receiverType', t:'string', r:1, d:'Type of recipient in the Keepz system. <b>BRANCH</b> — a registered branch; <b>USER</b> — a registered user; <b>IBAN</b> — an external IBAN account.', v:['BRANCH','USER','IBAN']},
           {n:'receiverIdentifier', t:'string', r:1, d:'Unique identifier of the recipient.', note:'For <span class="ic">BRANCH</span> and <span class="ic">USER</span>, a UUID provided by Keepz; for <span class="ic">IBAN</span>, the IBAN number.'},
-          {n:'amount', t:'number', r:1, d:'Amount to refund to this recipient.', v:['&gt; 0']}
+          {n:'amount', t:'number', r:1, d:'Amount to refund to this recipient.', v:['> 0']}
         ])
       + h2('a-resp','Response details')
       + `<p>After decrypting <span class="ic">encryptedData</span>:</p>`
@@ -1741,6 +1735,8 @@ PAGES['ec-errors'] = {
           ['6011','Failed to parse data'],['6013','Failed to decrypt data using AES'],
           ['6014','Failed to encrypt data using AES'],['6054','Unhandled general exception']
         ]))
+      + callout('info', I.repeat, 'Subscription codes',
+          'Codes specific to subscriptions — including <span class="ic">6131</span>–<span class="ic">6137</span> — are listed in <a href="#sub-errors" data-go="sub-errors">Subscriptions → Errors</a>.')
       + h2('a-best','Error handling best practices')
       + `<ul>
           <li><b>Log the full error response</b> — message, statusCode, exceptionGroup and the HTTP status.</li>
@@ -1998,7 +1994,7 @@ PAGES['ds-create'] = {
       + bearer()
       + h2('a-req','Body parameters')
       + params([
-          {n:'amount', t:'number', r:1, d:'Total payment amount to be transferred.', v:['&gt; 0'], note:'Positive decimal — max 10 digits with up to 2 decimals, e.g. <span class="ic">1000.50</span>.'},
+          {n:'amount', t:'number', r:1, d:'Total payment amount to be transferred.', v:['> 0'], note:'Positive decimal — max 10 digits with up to 2 decimals, e.g. <span class="ic">1000.50</span>.'},
           {n:'currency', t:'string', r:1, d:'Currency in which the transaction will be processed.', v:['GEL','USD','EUR']},
           {n:'description', t:'string', r:1, d:'Narrative text describing the purpose of the payment — it appears in the beneficiary&rsquo;s bank statement.', note:'Alphanumeric + Georgian characters + symbols <span class="ic">/\\-?:().,&#39;+</span>'},
           {n:'uniqueId', t:'string · UUID v4', r:1, d:'Unique identifier of the transaction provided by the client.', note:'Ensures idempotency — prevents duplicate payment execution.'},
@@ -2204,7 +2200,7 @@ PAGES['ds-status'] = {
    ================================================================ */
 PAGES['ds-errors'] = {
   t:'Errors', g:'Direct Settlements', layout:'guide',
-  kw:'error statusCode 5015 5017 5021 credentials',
+  kw:'error statusCode 5003 5006 5013 5015 5017 5021 5023 5033 5038 5039 5040 5041 5042 5043 5045 5046 5047 5048 5050 5051 credentials iban currency',
   art: function(){
     return crumb(this.g, 'Error handling')
       + `<div class="pagehead"><h1>Error handling</h1>
@@ -2218,13 +2214,291 @@ PAGES['ds-errors'] = {
           {n:'message', t:'string', r:1, d:'Human-readable error description.'},
           {n:'statusCode', t:'number', r:1, d:'Unique error code assigned by Keepz.'}
         ])
-      + h2('a-codes','Common status codes')
+      + h2('a-codes','Status codes')
       + tbl(['Code','Message'], codeRows([
-          ['5015','Client balance not found with given client id'],
-          ['5017','Transaction with such unique ID already exists'],
-          ['5021','Incorrect credentials']
+          ['5003','Client not found for given id.'],
+          ['5006','Failed to update CREDO distributor transaction status, transaction not found!'],
+          ['5013','Invalid grant type!'],
+          ['5015','Client balance not found with given client id.'],
+          ['5017','Transaction with such unique ID already exists!'],
+          ['5021','Incorrect credentials.'],
+          ['5023','Invalid IBAN.'],
+          ['5033','Distribution strategy not found for given type.'],
+          ['5038','Couldn\'t make transaction. Insufficient balance amount.'],
+          ['5039','Not valid method argument.'],
+          ['5040','Unhandled general exception.'],
+          ['5041','Receiver user not found with given receiverId and receiverType.'],
+          ['5042','Method argument type mismatch.'],
+          ['5043','Http message not readable.'],
+          ['5045','Amount below minimum transaction amount.'],
+          ['5046','Amount above maximum transaction amount.'],
+          ['5047','Permission not found for debtor params.'],
+          ['5048','Permission not found for integrator custom distribution iban.'],
+          ['5050','Currency not allowed!'],
+          ['5051','Currency config not found for given client.']
         ]))
-      + callout('info', I.info, '', 'The complete, up-to-date code list is maintained in the <a href="https://www.developers.keepz.me/Direct%20Settelments/errors" target="_blank" rel="noopener">live reference</a>. For unknown codes, log the full response and forward it to Keepz Support.');
+      + callout('info', I.info, '', 'For unknown codes, log the full response and forward it to Keepz Support.');
+  }
+};
+
+/* ================================================================
+   Subscriptions — shared helpers
+   ================================================================ */
+var SUB_STATUSES = [
+  ['CREATED','brand','Order created, card not yet saved.'],
+  ['ACTIVE','ok','Card saved, charging on schedule.'],
+  ['RETRYING','mid','Last charge failed, automatic retries pending.'],
+  ['CANCELLED','dim','Revoked by the integrator, or automatic retries exhausted.'],
+  ['FAILED','bad','Initial order failed or was cancelled — the plan was never activated.']
+];
+var SUB_STATUS_VALUES = SUB_STATUSES.map(function(s){return s[0]});
+function subPill(s){
+  var hit = SUB_STATUSES.filter(function(x){return x[0]===s})[0];
+  return pill(hit ? hit[1] : 'dim', s);
+}
+function subIdParam(){
+  return {n:'subscriptionId', t:'string · UUID v4', r:1, d:'Unique ID of the subscription plan — returned as <span class="ic">subscriptionId</span> when the subscription order was created.'};
+}
+var SUB_ERR_404 =
+`// HTTP 404
+{
+  "message": "Subscription plan not found",
+  "statusCode": 6100,
+  "exceptionGroup": 5
+}`;
+var SUB_DECRYPTED_NOTE = 'Every JSON example here is the <b>decrypted payload</b> — what goes inside <b>encryptedData</b>, not the envelope itself.';
+
+/* ================================================================
+   Subscriptions — Overview
+   ================================================================ */
+PAGES['sub-overview'] = {
+  t:'Overview', g:'Subscriptions', layout:'guide',
+  kw:'subscription recurring overview v2 endpoints envelope firstCharge IMMEDIATE SCHEDULED plan saved card',
+  art: function(){
+    function ep(path, go){
+      var c = '<code class="ic">POST '+esc(path)+'</code>';
+      return go ? '<a href="#'+go+'" data-go="'+go+'">'+c+'</a>' : c;
+    }
+    return crumb(this.g, this.t)
+      + `<div class="pagehead"><h1>Subscriptions API</h1>
+         <p class="sub">Charge a customer&rsquo;s saved card on a recurring schedule. A subscription is opened together with a payment order; Keepz then charges the card every interval and notifies you of each event.</p></div>`
+      + `<div class="flow">
+          <div class="fnode"><div class="fi v">${I.doc}</div><b>Create order</b><span>POST /order/v2</span></div>
+          <div class="farrow">${I.arrow}</div>
+          <div class="fnode"><div class="fi v">${I.check}</div><b>Customer pays</b><span>or saves the card</span></div>
+          <div class="farrow">${I.arrow}</div>
+          <div class="fnode"><div class="fi g">${I.repeat}</div><b>Recurring charge</b><span>every interval</span></div>
+          <div class="farrow">${I.arrow}</div>
+          <div class="fnode"><div class="fi g">${I.server}</div><b>You&rsquo;re notified</b><span>event callbacks</span></div>
+        </div>`
+      + h2('a-how','How it works')
+      + `<ul>
+          <li><b>1 · Create the order.</b> Send <span class="ic">POST /api/integrator/order/v2</span> with a <span class="ic">subscriptionPlan</span> object. The order <span class="ic">amount</span> is the recurring amount. The response returns the checkout URL and the new <span class="ic">subscriptionId</span>.</li>
+          <li><b>2 · The customer pays or saves the card.</b> With <span class="ic">firstCharge: IMMEDIATE</span> the customer pays the full amount now, and that payment counts as the first cycle. With <span class="ic">SCHEDULED</span> the order becomes a 0-amount card save and the first charge happens at <span class="ic">startDate</span>. Either way the plan becomes <span class="ic">ACTIVE</span>.</li>
+          <li><b>3 · Keepz charges the card every interval.</b> Each successful charge sends a <span class="ic">SUBSCRIPTION_PAYMENT_SUCCEEDED</span> event.</li>
+          <li><b>4 · Failed charges are retried automatically.</b> The plan moves to <span class="ic">RETRYING</span> without a callback. If every retry fails, the plan is cancelled and a <span class="ic">SUBSCRIPTION_CANCELED</span> event is sent.</li>
+        </ul>`
+      + h2('a-endpoints','Endpoints')
+      + tbl(['Method and path','Purpose'], [
+          [ep('/api/integrator/order/v2','sub-create'), 'Create an order, optionally with <span class="ic">subscriptionPlan</span>'],
+          [ep('/api/v2/integrator/subscription/list','sub-list'), 'List plans'],
+          [ep('/api/v2/integrator/subscription/history','sub-history'), 'Charge history of one plan'],
+          [ep('/api/v2/integrator/subscription/history-by-receiver'), 'Charge history for a receiver'],
+          [ep('/api/v2/integrator/subscription/revoke','sub-revoke'), 'Cancel a plan'],
+          [ep('/api/v2/integrator/subscription/retry','sub-retry'), 'Manually retry a failed charge']
+        ])
+      + h2('a-env','Encrypted envelope')
+      + `<p>All integrator endpoints exchange encrypted envelopes. Every call carries:</p>`
+      + codePanel({title:'Envelope', tabs:[{label:'JSON', code:
+`{
+  "identifier": "<integrator UUID>",
+  "encryptedData": "<base64>",
+  "aes": true,
+  "encryptedKeys": "<base64, only when aes = true>"
+}`}]})
+      + callout('info', I.info, 'Examples show the decrypted payload',
+          'Every JSON example in the Subscriptions section is the decrypted payload — what goes inside <span class="ic">encryptedData</span>, not the envelope itself. See the <a href="#ec-crypto" data-go="ec-crypto">Encryption guide</a>.')
+      + h2('a-req','Requirements')
+      + `<ul>
+          <li>Your integrator must be enabled for subscriptions — otherwise order creation fails with <span class="ic">6111 NOT_HAVE_PERMISSIONS_TO_SUBSCRIPTION</span>.</li>
+          <li>Subscription orders must send <span class="ic">saveCard: true</span> and <span class="ic">directLinkProvider: CREDO</span>.</li>
+          <li>Event callbacks go to your integrator-level <span class="ic">subscriptionCallbackUrl</span>. A per-plan <span class="ic">callbackUrl</span> requires the dynamic callback permission. See <a href="#sub-callback" data-go="sub-callback">Subscription callbacks</a>.</li>
+        </ul>`;
+  }
+};
+
+/* ================================================================
+   Subscriptions — Create subscription
+   ================================================================ */
+PAGES['sub-create'] = {
+  t:'Create subscription', g:'Subscriptions', layout:'ref', method:'POST', path:'/api/integrator/order/v2',
+  kw:'create subscription order v2 subscriptionPlan firstCharge IMMEDIATE SCHEDULED startDate interval intervalCount HOURLY WEEKLY MONTHLY callbackUrl recurring',
+  art: function(){
+    return crumb(this.g, this.t)
+      + `<div class="pagehead"><h1>Create subscription</h1>
+         <p class="sub">Create a payment order that also opens a recurring subscription on the customer&rsquo;s saved card. The order <span class="ic">amount</span> is the recurring amount; <span class="ic">firstCharge</span> decides whether the customer pays now or later.</p></div>`
+      + endpoint('POST', this.path)
+      + anchors([['a-modes','First charge'],['a-params','Payload parameters'],['a-plan','subscriptionPlan'],['a-resp','Response'],['a-val','Validation rules']])
+      + h2('a-req','Request details')
+      + envelope('request body')
+      + `<p>The integrator does not send a version field — calling the <span class="ic">/v2</span> path is enough.</p>`
+      + h2('a-modes','First charge')
+      + tbl(['firstCharge','What happens'], [
+          ['<code class="ic">IMMEDIATE</code>','The initial order charges the full amount and saves the card. That payment counts as the first cycle; the next charge is one interval after the card is saved. <span class="ic">startDate</span> must be absent.'],
+          ['<code class="ic">SCHEDULED</code>','The initial order is turned into a 0-amount card save. The first charge happens at <span class="ic">startDate</span>, which is required and must not be in the past.']
+        ])
+      + callout('info', I.info, '',
+          'With <span class="ic">IMMEDIATE</span>, the initial payment is reported through the normal order <a href="#ec-callback" data-go="ec-callback">Callback</a>, not a subscription callback.')
+      + h2('a-params','Payload parameters')
+      + `<p>The standard order fields from <a href="#ec-create" data-go="ec-create">Create an order</a> apply — <span class="ic">integratorId</span>, <span class="ic">integratorOrderId</span>, <span class="ic">receiverId</span>, <span class="ic">receiverType</span>, <span class="ic">currency</span> and so on. For a subscription order these fields have extra rules:</p>`
+      + params([
+          {n:'amount', t:'number', r:1, d:'The recurring amount — charged on every cycle.', v:['> 0']},
+          {n:'saveCard', t:'boolean', r:1, d:'The card is saved on the plan and charged on schedule.', v:['true'], note:'Must be <span class="ic">true</span>.'},
+          {n:'directLinkProvider', t:'string', r:1, d:'Bank-card payment provider for the plan.', v:['CREDO'], note:'Must be <span class="ic">CREDO</span>.'},
+          {n:'subscriptionPlan', t:'object', r:1, perm:1, d:'Opens the recurring plan. Fields below.', note:'Your integrator must be enabled for subscriptions.'}
+        ])
+      + `<h3 id="a-plan">subscriptionPlan <span class="ptype">object</span></h3>`
+      + params([
+          {n:'firstCharge', t:'string', r:1, d:'Whether the customer pays now or later — see <a href="#a-modes" data-anchor="a-modes">First charge</a>.', v:['IMMEDIATE','SCHEDULED']},
+          {n:'interval', t:'string', r:1, d:'The unit of time between charges.', v:['MONTHLY','WEEKLY','HOURLY']},
+          {n:'intervalCount', t:'integer', r:1, d:'Number of intervals between charges.', note:'<span class="ic">MONTHLY</span> + <span class="ic">2</span> → one charge every 2 months; <span class="ic">WEEKLY</span> + <span class="ic">1</span> → one charge every week.'},
+          {n:'startDate', t:'string · date-time', r:0, d:'Date and time of the first charge.', note:'Required when <span class="ic">SCHEDULED</span> and must not be in the past. Must be absent when <span class="ic">IMMEDIATE</span>. Accepts local time <span class="ic">yyyy-MM-ddTHH:mm:ss</span> (interpreted as Asia/Tbilisi) or an ISO timestamp with offset, e.g. <span class="ic">2026-11-01T10:00:00+04:00</span>.'},
+          {n:'callbackUrl', t:'string', r:0, perm:1, d:'Plan-level URL for subscription event callbacks.', note:'Needs the dynamic callback permission. Without it, events go to your integrator-level <span class="ic">subscriptionCallbackUrl</span>. See <a href="#sub-callback" data-go="sub-callback">Subscription callbacks</a>.'}
+        ])
+      + callout('warn', I.warn, 'Changed from the previous version',
+          'The recurring amount is now the order <span class="ic">amount</span> and must be greater than 0. <span class="ic">subscriptionPlan.amount</span> and the <span class="ic">amount: 0</span> rule no longer apply, and <span class="ic">firstCharge</span> is now required.')
+      + h2('a-resp','Response details')
+      + `<p>After decrypting <span class="ic">encryptedData</span>, the following fields are available:</p>`
+      + params([
+          {n:'integratorOrderId', t:'string · UUID v4', r:1, d:'The order ID from your system, echoed back.'},
+          {n:'urlForQR', t:'string', r:1, d:'The checkout page URL — redirect your customer here to pay or save the card.'},
+          {n:'subscriptionId', t:'string · UUID v4', r:1, d:'Unique ID of the new subscription plan. Store it — every subscription endpoint and callback refers to the plan by this ID.'}
+        ])
+      + h2('a-val','Validation rules')
+      + tbl(['Code','Error','HTTP'], [
+          ['<code class="ic">6131</code>','<code class="ic">SUBSCRIPTION_AMOUNT_MUST_BE_POSITIVE</code><br>Order amount missing or not positive.','400'],
+          ['<code class="ic">6137</code>','<code class="ic">SUBSCRIPTION_FIRST_CHARGE_REQUIRED</code><br><span class="ic">firstCharge</span> missing.','400'],
+          ['<code class="ic">6132</code>','<code class="ic">SUBSCRIPTION_START_DATE_REQUIRED</code><br><span class="ic">SCHEDULED</span> without <span class="ic">startDate</span>.','400'],
+          ['<code class="ic">6136</code>','<code class="ic">SUBSCRIPTION_START_DATE_IN_PAST</code><br><span class="ic">SCHEDULED</span> with <span class="ic">startDate</span> in the past.','400'],
+          ['<code class="ic">6133</code>','<code class="ic">SUBSCRIPTION_START_DATE_NOT_ALLOWED_FOR_IMMEDIATE</code><br><span class="ic">IMMEDIATE</span> with <span class="ic">startDate</span>.','400'],
+          ['—','<code class="ic">INTEGRATOR_ORDER_CREATE_PARAM_VALIDATION_FAILED</code><br><span class="ic">saveCard</span> is not <span class="ic">true</span>.','400'],
+          ['<code class="ic">6101</code>','<code class="ic">NOT_VALID_SUBSCRIPTION_PAYMENT_PROVIDER_FAILED</code><br><span class="ic">directLinkProvider</span> is not <span class="ic">CREDO</span>.','400'],
+          ['<code class="ic">6111</code>','<code class="ic">NOT_HAVE_PERMISSIONS_TO_SUBSCRIPTION</code><br>Integrator has no subscription permission.','403']
+        ])
+      + `<p>The full list of subscription codes is in <a href="#sub-errors" data-go="sub-errors">Subscriptions → Errors</a>.</p>`;
+  },
+  rail: function(){
+    return codePanel({title:'Payload', select:true, tabs:[
+        {label:'IMMEDIATE — pay now', code:
+`{
+  "integratorId": "02e1d628-cb30-47ad-8319-6352670241ab",
+  "integratorOrderId": "9b8a7c6d-1e2f-4a3b-8c9d-0e1f2a3b4c5d",
+  "receiverId": "a3f1112c-4e70-44e3-b493-7b2c035779ac",
+  "receiverType": "MERCHANT",
+  "amount": 29.90,
+  "currency": "GEL",
+  "saveCard": true,
+  "directLinkProvider": "CREDO",
+  "subscriptionPlan": {
+    "interval": "MONTHLY",
+    "intervalCount": 1,
+    "firstCharge": "IMMEDIATE",
+    "callbackUrl": "https://partner.example/keepz/subscription"
+  }
+}`},
+        {label:'SCHEDULED — pay later', code:
+`{
+  "integratorId": "02e1d628-cb30-47ad-8319-6352670241ab",
+  "integratorOrderId": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+  "receiverId": "a3f1112c-4e70-44e3-b493-7b2c035779ac",
+  "receiverType": "MERCHANT",
+  "amount": 29.90,
+  "currency": "GEL",
+  "saveCard": true,
+  "directLinkProvider": "CREDO",
+  "subscriptionPlan": {
+    "interval": "MONTHLY",
+    "intervalCount": 1,
+    "firstCharge": "SCHEDULED",
+    "startDate": "2026-11-01T10:00:00+04:00"
+  }
+}`}
+      ], note:SUB_DECRYPTED_NOTE})
+      + codePanel({title:'Request', tabs:[{label:'cURL', code:
+`curl -X POST \\
+  "https://gateway.keepz.me/ecommerce-service/api/integrator/order/v2" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "identifier": "<your-integrator-id>",
+    "encryptedData": "<base64>",
+    "encryptedKeys": "<base64>",
+    "aes": true
+  }'`}]})
+      + codePanel({title:'Response', tabs:[
+          {label:'200 · decrypted', code:
+`{
+  "integratorOrderId": "9b8a7c6d-1e2f-4a3b-8c9d-0e1f2a3b4c5d",
+  "urlForQR": "https://pay.keepz.me/...",
+  "subscriptionId": "4f5e6d7c-8b9a-4c1d-9e2f-3a4b5c6d7e8f"
+}`},
+          {label:'Error', code:
+`// HTTP 403
+{
+  "message": "No permission for subscription",
+  "statusCode": 6111,
+  "exceptionGroup": 3
+}`}
+        ]});
+  }
+};
+
+/* ================================================================
+   Subscriptions — List subscriptions
+   ================================================================ */
+PAGES['sub-list'] = {
+  t:'List subscriptions', g:'Subscriptions', layout:'ref', method:'POST', path:'/api/v2/integrator/subscription/list',
+  kw:'list subscriptions plans filter status CREATED ACTIVE RETRYING CANCELLED FAILED',
+  art: function(){
+    return crumb(this.g, this.t)
+      + `<div class="pagehead"><h1>List subscriptions</h1>
+         <p class="sub">Retrieve your subscription plans, optionally filtered by status.</p></div>`
+      + endpoint('POST', this.path)
+      + h2('a-req','Request details')
+      + envelope('request body')
+      + params([
+          {n:'status', t:'array of strings', r:0, d:'Plan statuses to return. See <a href="#sub-lifecycle" data-go="sub-lifecycle">Statuses &amp; lifecycle</a>.', v:SUB_STATUS_VALUES, note:'An empty or missing filter returns <span class="ic">ACTIVE</span>, <span class="ic">CREATED</span> and <span class="ic">CANCELLED</span> plans.'}
+        ])
+      + callout('warn', I.warn, 'RETRYING plans need an explicit filter',
+          'Failed charges do not send a callback, and the default list leaves out <span class="ic">RETRYING</span> and <span class="ic">FAILED</span> plans. To find plans with a failed charge, ask for <span class="ic">RETRYING</span> explicitly.')
+      + h2('a-resp','Response details')
+      + `<p>After decrypting <span class="ic">encryptedData</span>, the response is an array of plans. Each item contains:</p>`
+      + params([
+          {n:'id', t:'string · UUID v4', r:1, d:'The subscription ID — the <span class="ic">subscriptionId</span> returned when the plan was created.'},
+          {n:'interval', t:'string', r:1, d:'Unit of time between charges.', v:['MONTHLY','WEEKLY','HOURLY']},
+          {n:'intervalCount', t:'integer', r:1, d:'Number of intervals between charges.'},
+          {n:'status', t:'string', r:1, d:'Current status of the plan.', v:SUB_STATUS_VALUES}
+        ]);
+  },
+  rail: function(){
+    return codePanel({title:'Payload', tabs:[{label:'JSON', code:
+`{
+  "status": ["ACTIVE", "RETRYING"]
+}`}], note:SUB_DECRYPTED_NOTE})
+      + codePanel({title:'Response', tabs:[{label:'200 · decrypted', code:
+`[
+  {
+    "id": "4f5e6d7c-8b9a-4c1d-9e2f-3a4b5c6d7e8f",
+    "interval": "MONTHLY",
+    "intervalCount": 1,
+    "status": "ACTIVE"
+  },
+  {
+    "id": "8a9b0c1d-2e3f-4a5b-8c6d-7e8f9a0b1c2d",
+    "interval": "MONTHLY",
+    "intervalCount": 1,
+    "status": "RETRYING"
+  }
+]`}]});
   }
 };
 
@@ -2232,18 +2506,16 @@ PAGES['ds-errors'] = {
    Subscriptions — Get subscription history
    ================================================================ */
 PAGES['sub-history'] = {
-  t:'Get subscription history', g:'Subscriptions', layout:'ref', method:'POST', path:'/api/v1/integrator/subscription/history',
-  kw:'subscription recurring history attempts ACQUIRING_IN_PROCESS COMPLETED',
+  t:'Get subscription history', g:'Subscriptions', layout:'ref', method:'POST', path:'/api/v2/integrator/subscription/history',
+  kw:'subscription recurring history charges attempts paymentId ACQUIRING_IN_PROCESS COMPLETED',
   art: function(){
     return crumb(this.g, this.t)
       + `<div class="pagehead"><h1>Get subscription history</h1>
-         <p class="sub">Retrieve the history of all payment attempts related to a specific subscription in Keepz.</p></div>`
+         <p class="sub">Retrieve the charge history of one subscription plan — every payment attempt Keepz has made on it.</p></div>`
       + endpoint('POST', this.path)
       + h2('a-req','Request details')
-      + envelope('query parameters')
-      + params([
-          {n:'subscriptionId', t:'string · UUID v4', r:1, d:'Unique ID of the subscription in the Keepz system, provided when the subscription was created.'}
-        ])
+      + envelope('request body')
+      + params([ subIdParam() ])
       + h2('a-resp','Response details')
       + `<p>After decrypting <span class="ic">encryptedData</span>, each payment attempt contains:</p>`
       + params([
@@ -2253,37 +2525,33 @@ PAGES['sub-history'] = {
           {n:'refundedAmount', t:'number · decimal', r:0, d:'Amount refunded, if applicable.'},
           {n:'failReason', t:'string', r:0, d:'Reason for failure, if the attempt failed.'}
         ])
-      + callout('info', I.info, '', 'Errors are returned as plain JSON — e.g. <span class="ic">6005 · Integrator order not found</span>. Full reference in <a href="#ec-errors" data-go="ec-errors">Error handling</a>.');
+      + callout('info', I.info, '',
+          'The <span class="ic">paymentId</span> in a <a href="#sub-callback" data-go="sub-callback">SUBSCRIPTION_PAYMENT_SUCCEEDED</a> callback is the ID of the charge history record and matches what this endpoint returns.');
   },
   rail: function(){
     return codePanel({title:'Payload', tabs:[{label:'JSON', code:
 `{
-  "subscriptionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-}`}]})
+  "subscriptionId": "4f5e6d7c-8b9a-4c1d-9e2f-3a4b5c6d7e8f"
+}`}], note:SUB_DECRYPTED_NOTE})
       + codePanel({title:'Response', tabs:[
           {label:'200 · decrypted', code:
 `[
   {
-    "time": "2026-07-08T10:21:33Z",
+    "time": "2026-10-01T10:00:07Z",
     "status": "COMPLETED",
     "refundTime": null,
     "refundedAmount": null,
     "failReason": null
   },
   {
-    "time": "2026-08-08T10:21:41Z",
+    "time": "2026-11-01T10:00:05Z",
     "status": "FAILED",
     "refundTime": null,
     "refundedAmount": null,
     "failReason": "Insufficient funds"
   }
 ]`},
-          {label:'Error', code:
-`{
-  "message": "Integrator order not found",
-  "statusCode": 6005,
-  "exceptionGroup": 5
-}`}
+          {label:'Error', code: SUB_ERR_404}
         ]});
   }
 };
@@ -2292,18 +2560,22 @@ PAGES['sub-history'] = {
    Subscriptions — Revoke subscription
    ================================================================ */
 PAGES['sub-revoke'] = {
-  t:'Revoke subscription', g:'Subscriptions', layout:'ref', method:'POST', path:'/api/v1/integrator/subscription/revoke',
-  kw:'revoke cancel subscription recurring stop',
+  t:'Revoke subscription', g:'Subscriptions', layout:'ref', method:'POST', path:'/api/v2/integrator/subscription/revoke',
+  kw:'revoke cancel subscription recurring stop CANCELLED',
   art: function(){
     return crumb(this.g, this.t)
       + `<div class="pagehead"><h1>Revoke subscription</h1>
-         <p class="sub">Revoke an active subscription in Keepz. Once revoked, the subscription no longer triggers automatic payment cycles.</p></div>`
+         <p class="sub">Cancel a subscription plan. Once revoked, the plan stops and no further charges are made.</p></div>`
       + endpoint('POST', this.path)
       + h2('a-req','Request details')
-      + envelope('query parameters')
-      + params([
-          {n:'subscriptionId', t:'string · UUID v4', r:1, d:'Unique ID of the subscription in the Keepz system, provided when the subscription was created.'}
-        ])
+      + envelope('request body')
+      + params([ subIdParam() ])
+      + h2('a-rules','Behaviour')
+      + `<ul>
+          <li>Revoke accepts plans that are ${subPill('ACTIVE')} or ${subPill('RETRYING')}. The plan stops and moves to ${subPill('CANCELLED')}.</li>
+          <li><b>No callback is sent.</b> Revoking through the API does not send a <span class="ic">SUBSCRIPTION_CANCELED</span> event — only exhausted retries do.</li>
+          <li>Revoke on a plan in any other status returns <span class="ic">404</span> with <span class="ic">6100 SUBSCRIPTION_PLAN_NOT_FOUND</span>.</li>
+        </ul>`
       + h2('a-resp','Response details')
       + callout('info', I.check, 'Success is an empty 200',
           'If the request is valid, the API returns HTTP status code <span class="ic">200 OK</span> with no body. Errors come back as plain JSON with <span class="ic">message</span>, <span class="ic">statusCode</span> and <span class="ic">exceptionGroup</span>.');
@@ -2311,67 +2583,199 @@ PAGES['sub-revoke'] = {
   rail: function(){
     return codePanel({title:'Payload', tabs:[{label:'JSON', code:
 `{
-  "subscriptionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-}`}]})
+  "subscriptionId": "4f5e6d7c-8b9a-4c1d-9e2f-3a4b5c6d7e8f"
+}`}], note:SUB_DECRYPTED_NOTE})
       + codePanel({title:'Response', tabs:[
           {label:'200', code:
 `HTTP/1.1 200 OK`},
-          {label:'Error', code:
-`{
-  "message": "Integrator order not found",
-  "statusCode": 6005,
-  "exceptionGroup": 5
-}`}
+          {label:'Error', code: SUB_ERR_404}
         ]});
   }
 };
 
 /* ================================================================
-   Subscriptions — Subscription callback
+   Subscriptions — Retry failed charge
    ================================================================ */
-PAGES['sub-callback'] = {
-  t:'Subscription callback', g:'Subscriptions', layout:'ref', method:'WEBHOOK', path:'POST → your callback URL',
-  kw:'subscription webhook cycle historyId notify recurring',
+PAGES['sub-retry'] = {
+  t:'Retry failed charge', g:'Subscriptions', layout:'ref', method:'POST', path:'/api/v2/integrator/subscription/retry',
+  kw:'retry manual charge failed RETRYING in flight 409 MANUAL_RETRY_NOT_ALLOWED SUBSCRIPTION_RETRY_IN_PROGRESS 6134 6135',
   art: function(){
     return crumb(this.g, this.t)
-      + `<div class="pagehead"><h1>Subscription callback</h1>
-         <p class="sub">Initiated by the Keepz payment system whenever a subscription cycle has been invoked and processed — you implement an endpoint, Keepz notifies it.</p></div>`
+      + `<div class="pagehead"><h1>Retry failed charge</h1>
+         <p class="sub">Manually trigger a new charge for a plan whose last charge failed, without waiting for the automatic retry schedule.</p></div>`
+      + endpoint('POST', this.path)
+      + h2('a-req','Request details')
+      + envelope('request body')
+      + params([ subIdParam() ])
+      + h2('a-resp','Responses')
+      + tbl(['Result','Situation'], [
+          ['<b>200</b>','Plan is '+subPill('RETRYING')+' and no charge is in flight. A charge is dispatched; the result arrives later.'],
+          ['<b>400</b> · <code class="ic">6134</code>','<code class="ic">MANUAL_RETRY_NOT_ALLOWED</code> — the plan is not <span class="ic">RETRYING</span> (<span class="ic">ACTIVE</span>, <span class="ic">CANCELLED</span>, <span class="ic">FAILED</span>, <span class="ic">CREATED</span>).'],
+          ['<b>409</b> · <code class="ic">6135</code>','<code class="ic">SUBSCRIPTION_RETRY_IN_PROGRESS</code> — a charge is already in flight: a scheduled charge, a previous retry, or a concurrent call.'],
+          ['<b>404</b> · <code class="ic">6100</code>','<code class="ic">SUBSCRIPTION_PLAN_NOT_FOUND</code> — the plan belongs to another integrator.']
+        ])
+      + `<p>A <span class="ic">200</span> means the charge was dispatched, not that it succeeded. A successful charge sends a <a href="#sub-callback" data-go="sub-callback">SUBSCRIPTION_PAYMENT_SUCCEEDED</a> callback. Failed charges do not produce a callback — check the plan with <a href="#sub-list" data-go="sub-list">List subscriptions</a>.</p>`
+      + callout('warn', I.warn, 'One charge in flight per plan',
+          'Only one charge per plan can be in flight at a time. Concurrent retry requests for the same plan are not queued: the first one is accepted and the rest receive <span class="ic">409</span> immediately. If a charge result never arrives, the plan is released automatically after 70 minutes.');
+  },
+  rail: function(){
+    return codePanel({title:'Payload', tabs:[{label:'JSON', code:
+`{
+  "subscriptionId": "8a9b0c1d-2e3f-4a5b-8c6d-7e8f9a0b1c2d"
+}`}], note:SUB_DECRYPTED_NOTE})
+      + codePanel({title:'Response', tabs:[
+          {label:'200', code:
+`HTTP/1.1 200 OK`},
+          {label:'Error', code: SUB_ERR_404}
+        ]});
+  }
+};
+
+/* ================================================================
+   Subscriptions — Subscription callbacks
+   ================================================================ */
+PAGES['sub-callback'] = {
+  t:'Subscription callbacks', g:'Subscriptions', layout:'ref', method:'WEBHOOK', path:'POST → your callback URL',
+  kw:'subscription webhook callback event eventType SUBSCRIPTION_PAYMENT_SUCCEEDED SUBSCRIPTION_CANCELED PAYMENT_RETRIES_EXHAUSTED paymentId X-API-Key subscriptionCallbackUrl',
+  art: function(){
+    return crumb(this.g, this.t)
+      + `<div class="pagehead"><h1>Subscription callbacks</h1>
+         <p class="sub">Subscription callbacks are events. Keepz calls your endpoint when a recurring charge succeeds, and when a plan is cancelled because its retries are exhausted.</p></div>`
       + endpoint('WEBHOOK', this.path)
-      + `<p>Callbacks are sent when:</p>
-        <ul>
-          <li>A scheduled subscription payment has been <b>completed successfully</b>.</li>
-          <li>A subscription payment attempt has <b>failed</b> or was not completed.</li>
-          <li>A subscription payment has been <b>refunded</b> — partially or fully.</li>
-        </ul>
-        <p>Subscription details are sent to the callback URL using the <b>POST</b> method. The URL can be provided in two ways:</p>
-        <ul>
-          <li><b>Dynamic</b> — passed when creating the subscription via <span class="ic">subscriptionPlan.callbackUrl</span>.</li>
-          <li><b>Static</b> — configured once during integration with Keepz.</li>
-        </ul>`
+      + `<p>Every event carries <span class="ic">subscriptionId</span>, <span class="ic">eventType</span> and <span class="ic">createdAt</span>. The body is encrypted with your public key, like any other Keepz callback. If your integrator has an API key, it is sent in the <span class="ic">X-API-Key</span> header.</p>
+         <p>The callback is sent to:</p>
+         <ul>
+           <li><b>Integrator level</b> — your <span class="ic">subscriptionCallbackUrl</span>, configured with Keepz.</li>
+           <li><b>Plan level</b> — the plan&rsquo;s <span class="ic">subscriptionPlan.callbackUrl</span>, when dynamic callbacks are enabled.</li>
+         </ul>`
       + callout('warn', I.warn, 'Acknowledge with HTTP 200',
           'Return status code <span class="ic">200</span> to confirm successful receipt of the callback.')
+      + h2('a-events','Events')
+      + tbl(['Event','Callback'], [
+          ['Charge succeeded','<code class="ic">SUBSCRIPTION_PAYMENT_SUCCEEDED</code>'],
+          ['Charge failed','No callback. The plan moves to <span class="ic">RETRYING</span> and is retried automatically.'],
+          ['Retries exhausted','<code class="ic">SUBSCRIPTION_CANCELED</code> with reason <span class="ic">PAYMENT_RETRIES_EXHAUSTED</span>'],
+          ['Plan revoked through the API','No callback.'],
+          ['Initial payment (IMMEDIATE)','Reported through the normal order <a href="#ec-callback" data-go="ec-callback">Callback</a>, not a subscription callback.']
+        ])
+      + callout('info', I.info, 'Failed charges are silent',
+          'Failed charges do not produce a callback. You learn about them from <a href="#sub-list" data-go="sub-list">List subscriptions</a> (status <span class="ic">RETRYING</span>) or when retries are exhausted.')
       + h2('a-params','Callback parameters')
+      + `<h3>Common fields</h3>`
       + params([
-          {n:'subscriptionId', t:'string · UUID v4', r:1, d:'Unique identifier of the subscription in the Keepz system.'},
-          {n:'historyId', t:'number', r:1, d:'Unique identifier of the subscription payment in the Keepz system.'},
-          {n:'status', t:'string', r:1, d:'Current status of the subscription payment.', v:['COMPLETED','FAILED','REFUNDED_BY_KEEPZ','REFUNDED_BY_INTEGRATOR','REFUNDED_BY_OPERATOR','PARTIALLY_REFUNDED']},
-          {n:'amount', t:'number', r:1, d:'Amount processed for this subscription payment.'}
-        ]);
+          {n:'subscriptionId', t:'string · UUID v4', r:1, d:'Unique ID of the subscription plan.'},
+          {n:'eventType', t:'string', r:1, d:'Type of the event.', v:['SUBSCRIPTION_PAYMENT_SUCCEEDED','SUBSCRIPTION_CANCELED']},
+          {n:'createdAt', t:'string · date-time', r:1, d:'When the event was created.', note:'e.g. <span class="ic">2026-11-01T10:00:07</span>'}
+        ])
+      + `<h3>SUBSCRIPTION_PAYMENT_SUCCEEDED</h3>`
+      + params([
+          {n:'amount', t:'number', r:1, d:'Amount charged in this cycle.'},
+          {n:'currency', t:'string', r:1, d:'Currency of the charge.', v:['GEL','USD','EUR']},
+          {n:'paymentId', t:'number', r:1, d:'ID of the charge history record — matches what <a href="#sub-history" data-go="sub-history">Get subscription history</a> returns.'}
+        ])
+      + `<h3>SUBSCRIPTION_CANCELED</h3>`
+      + params([
+          {n:'reason', t:'string', r:1, d:'Why the plan was cancelled.', v:['PAYMENT_RETRIES_EXHAUSTED']},
+          {n:'status', t:'string', r:1, d:'Plan status after the event.', v:['CANCELLED']},
+          {n:'cancelledAt', t:'string · date-time', r:1, d:'When the plan was cancelled.'}
+        ])
+      + callout('info', I.info, 'Spelling',
+          'The event type is <span class="ic">SUBSCRIPTION_CANCELED</span> (one L); the plan status is <span class="ic">CANCELLED</span> (two Ls). Match both exactly.');
   },
   rail: function(){
     return codePanel({title:'Sample delivery', tabs:[
-        {label:'Payload', code:
-`POST https://merchant.example/keepz/subscription
+        {label:'Succeeded', code:
+`POST https://partner.example/keepz/subscription
+X-API-Key: <your-api-key>
 
+// decrypted body
 {
-  "subscriptionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "historyId": 8412,
-  "status": "COMPLETED",
-  "amount": 10
+  "subscriptionId": "4f5e6d7c-8b9a-4c1d-9e2f-3a4b5c6d7e8f",
+  "eventType": "SUBSCRIPTION_PAYMENT_SUCCEEDED",
+  "createdAt": "2026-11-01T10:00:07",
+  "amount": 29.90,
+  "currency": "GEL",
+  "paymentId": 48215
+}`},
+        {label:'Canceled', code:
+`POST https://partner.example/keepz/subscription
+X-API-Key: <your-api-key>
+
+// decrypted body
+{
+  "subscriptionId": "4f5e6d7c-8b9a-4c1d-9e2f-3a4b5c6d7e8f",
+  "eventType": "SUBSCRIPTION_CANCELED",
+  "createdAt": "2026-11-06T10:00:03",
+  "reason": "PAYMENT_RETRIES_EXHAUSTED",
+  "status": "CANCELLED",
+  "cancelledAt": "2026-11-06T10:00:03"
 }`},
         {label:'Acknowledge', code:
 `HTTP/1.1 200 OK`}
-      ]});
+      ],
+      note:'<b>X-API-Key</b> is sent only if your integrator has an API key. <b>SUBSCRIPTION_CANCELED</b> is sent only when automatic retries are exhausted.'});
+  }
+};
+
+/* ================================================================
+   Subscriptions — Statuses & lifecycle
+   ================================================================ */
+PAGES['sub-lifecycle'] = {
+  t:'Statuses & lifecycle', g:'Subscriptions', layout:'guide',
+  kw:'subscription status lifecycle CREATED ACTIVE RETRYING CANCELLED FAILED retry schedule hourly charge',
+  art: function(){
+    return crumb(this.g, this.t)
+      + `<div class="pagehead"><h1>Statuses &amp; lifecycle</h1>
+         <p class="sub">How a subscription plan moves from creation to cancellation, and when Keepz charges and retries.</p></div>`
+      + h2('a-status','Subscription statuses')
+      + tbl(['Status','Meaning'], SUB_STATUSES.map(function(s){return [pill(s[1], s[0]), s[2]]}))
+      + h2('a-life','Plan lifecycle')
+      + tbl(['Step','What happens','Status after'], [
+          ['1 · Order created','The subscription plan is created with interval, amount and <span class="ic">firstCharge</span>.', subPill('CREATED')],
+          ['2 · Card saved','The customer pays or saves the card; the card is saved on the plan.', subPill('ACTIVE')],
+          ['2a · SCHEDULED, start reached','If <span class="ic">startDate</span> has already been reached, a charge is dispatched immediately after activation.', subPill('ACTIVE')+' charge in flight'],
+          ['2b · IMMEDIATE','The initial payment is recorded as the first completed charge. The next charge is one interval later.', subPill('ACTIVE')],
+          ['3 · Scheduled charge','Every hour on the hour, plans whose next charge date has passed are charged.', subPill('ACTIVE')+' charge in flight'],
+          ['4a · Charge succeeded','The next charge is one interval after the cycle start. <span class="ic">SUBSCRIPTION_PAYMENT_SUCCEEDED</span> is sent.', subPill('ACTIVE')],
+          ['4b · Charge failed','A retry is scheduled at cycle start + 1 day, then + 3 days, then + 5 days. No callback.', subPill('RETRYING')],
+          ['4c · Fourth failure','The plan is cancelled. <span class="ic">SUBSCRIPTION_CANCELED</span> is sent.', subPill('CANCELLED')],
+          ['5 · Initial order abandoned','The initial order failed or was cancelled, and the plan is still <span class="ic">CREATED</span> after 10 minutes. The plan is marked failed.', subPill('FAILED')],
+          ['6 · Integrator revokes','The plan stops. No callback.', subPill('CANCELLED')]
+        ])
+      + h2('a-retry','Automatic retries')
+      + `<p>Retry offsets are relative to the <b>start of the failed cycle</b>, not to the previous attempt. Defaults are 1, 3 and 5 days.</p>
+         <p>For example, if the charge for a cycle starting 1 November at 10:00 fails, Keepz retries on 2, 4 and 6 November. If the 6 November retry also fails, the plan is cancelled and <span class="ic">SUBSCRIPTION_CANCELED</span> is sent.</p>`
+      + callout('info', I.info, 'Retry sooner',
+          'While a plan is <span class="ic">RETRYING</span> you can trigger a charge yourself with <a href="#sub-retry" data-go="sub-retry">Retry failed charge</a>. Only one charge per plan can be in flight at a time.');
+  }
+};
+
+/* ================================================================
+   Subscriptions — Errors
+   ================================================================ */
+PAGES['sub-errors'] = {
+  t:'Errors', g:'Subscriptions', layout:'guide',
+  kw:'subscription errors codes 6100 6101 6111 6131 6132 6133 6134 6135 6136 6137',
+  art: function(){
+    return crumb(this.g, 'Subscription errors')
+      + `<div class="pagehead"><h1>Subscription errors</h1>
+         <p class="sub">Subscription endpoints return errors in the standard Keepz format — plain JSON with <span class="ic">message</span>, <span class="ic">statusCode</span> and <span class="ic">exceptionGroup</span>. See <a href="#ec-errors" data-go="ec-errors">Error handling</a> for the format and exception groups.</p></div>`
+      + codePanel({title:'Error response', tabs:[{label:'JSON', code: SUB_ERR_404}]})
+      + h2('a-codes','Error codes')
+      + tbl(['Code','Name','HTTP','When'], [
+          ['<code class="ic">6100</code>','<code class="ic">SUBSCRIPTION_PLAN_NOT_FOUND</code>','404','Unknown plan, a plan of another integrator (retry), or revoke on a plan that is not <span class="ic">ACTIVE</span> or <span class="ic">RETRYING</span>'],
+          ['<code class="ic">6101</code>','<code class="ic">NOT_VALID_SUBSCRIPTION_PAYMENT_PROVIDER_FAILED</code>','400','<span class="ic">directLinkProvider</span> is not <span class="ic">CREDO</span>'],
+          ['<code class="ic">6111</code>','<code class="ic">NOT_HAVE_PERMISSIONS_TO_SUBSCRIPTION</code>','403','Integrator not enabled for subscriptions'],
+          ['<code class="ic">6131</code>','<code class="ic">SUBSCRIPTION_AMOUNT_MUST_BE_POSITIVE</code>','400','Order amount is not positive'],
+          ['<code class="ic">6132</code>','<code class="ic">SUBSCRIPTION_START_DATE_REQUIRED</code>','400','<span class="ic">SCHEDULED</span> without <span class="ic">startDate</span>'],
+          ['<code class="ic">6133</code>','<code class="ic">SUBSCRIPTION_START_DATE_NOT_ALLOWED_FOR_IMMEDIATE</code>','400','<span class="ic">IMMEDIATE</span> with <span class="ic">startDate</span>'],
+          ['<code class="ic">6134</code>','<code class="ic">MANUAL_RETRY_NOT_ALLOWED</code>','400','Retry on a plan that is not <span class="ic">RETRYING</span>'],
+          ['<code class="ic">6135</code>','<code class="ic">SUBSCRIPTION_RETRY_IN_PROGRESS</code>','409','A charge for the plan is already in flight'],
+          ['<code class="ic">6136</code>','<code class="ic">SUBSCRIPTION_START_DATE_IN_PAST</code>','400','<span class="ic">startDate</span> before now'],
+          ['<code class="ic">6137</code>','<code class="ic">SUBSCRIPTION_FIRST_CHARGE_REQUIRED</code>','400','<span class="ic">firstCharge</span> missing']
+        ])
+      + callout('info', I.info, '',
+          'A subscription order with <span class="ic">saveCard</span> not set to <span class="ic">true</span> is rejected with <span class="ic">INTEGRATOR_ORDER_CREATE_PARAM_VALIDATION_FAILED</span> (HTTP 400).');
   }
 };
 
@@ -2402,7 +2806,7 @@ var SECTION_OF = function(id){
   if(id==='home') return 'home';
   if(id.indexOf('ec-')===0) return 'ec-create';
   if(id.indexOf('ds-')===0) return 'ds-auth';
-  return 'sub-history';
+  return 'sub-overview';
 };
 
 function pagerFor(id){
@@ -2451,7 +2855,7 @@ document.addEventListener('click', function(e){
     e.preventDefault();
     var t = document.getElementById(a.dataset.anchor);
     if(t){
-      var y = t.getBoundingClientRect().top + window.pageYOffset - 76;
+      var y = t.getBoundingClientRect().top + window.pageYOffset - (document.querySelector('.top').offsetHeight + 16);
       window.scrollTo({top:y, behavior:'smooth'});
     }
     return;
